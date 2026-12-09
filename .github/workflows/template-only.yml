@@ -18,31 +18,14 @@ jobs:
       - name: update
         id: update
         run: |
-          python3 - <<'PY'
-          import datetime
-          import os
-          import pathlib
-          import re
-
-          license_file = pathlib.Path("LICENSE")
-          text = license_file.read_text()
-          year = datetime.date.today().year
-
-          def update(match):
-              return f"{match.group(1)}{year}"
-
-          updated = re.sub(
-              r"(Copyright \(c\)\s+)\d{4}(?:-\d{4})?",
-              update,
-              text,
-          )
-          changed = updated != text
-          if changed:
-              license_file.write_text(updated)
-          with open(os.environ["GITHUB_OUTPUT"], "a") as outputs:
-              outputs.write(f"changed={'true' if changed else 'false'}\n")
-          print(f"License copyright year updated: {changed}")
-          PY
+          year=$(date +%Y)
+          sed -E "s/(Copyright \(c\) )[0-9]{4}(-[0-9]{4})?/\1$year/" LICENSE > "$RUNNER_TEMP/LICENSE"
+          if cmp -s "$RUNNER_TEMP/LICENSE" LICENSE; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            cp "$RUNNER_TEMP/LICENSE" LICENSE
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: commit and push
         if: steps.update.outputs.changed == 'true'
         run: |
