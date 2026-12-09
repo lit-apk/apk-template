@@ -1,0 +1,54 @@
+name: Update copyright year(s) in license file
+
+on:
+  schedule:
+    - cron: '0 3 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: update
+        id: update
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import os
+          import pathlib
+          import re
+
+          license_file = pathlib.Path("LICENSE")
+          text = license_file.read_text()
+          year = datetime.date.today().year
+
+          def update(match):
+              return f"{match.group(1)}{year}"
+
+          updated = re.sub(
+              r"(Copyright \(c\)\s+)\d{4}(?:-\d{4})?",
+              update,
+              text,
+          )
+          changed = updated != text
+          if changed:
+              license_file.write_text(updated)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as outputs:
+              outputs.write(f"changed={'true' if changed else 'false'}\n")
+          print(f"License copyright year updated: {changed}")
+          PY
+      - name: commit and push
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add LICENSE
+          git commit -m "Update copyright year in LICENSE"
+          git push
+
