@@ -1,5 +1,6 @@
 package top.lighilit.example
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,8 +15,18 @@ import androidx.compose.ui.tooling.preview.Preview
 import top.lighilit.example.ui.theme.ExampleTheme
 
 class MainActivity : ComponentActivity() {
+    private var uiMode = 0
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK != uiMode) {
+            uiMode = newConfig.uiMode
+            recreate()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        uiMode = resources.configuration.uiMode
         enableEdgeToEdge()
         setContent {
             ExampleTheme {
