@@ -4,19 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- watch bands -->
-    <path android:fillColor="#FFFFFFFF" android:pathData="M45,20 h18 l-2,15 h-14 z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M47,73 h14 l2,15 h-18 z" />
-    <!-- watch body -->
-    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="5"
-        android:pathData="M46,33 h16 a12,12 0 0 1 12,12 v18 a12,12 0 0 1 -12,12 h-16 a12,12 0 0 1 -12,-12 v-18 a12,12 0 0 1 12,-12 z" />
-    <!-- crown -->
-    <path android:fillColor="#FFFFFFFF" android:pathData="M74,51 h4 v6 h-4 z" />
-    <!-- sync arrows -->
-    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="4.2"
-        android:strokeLineCap="round" android:pathData="M45.5,49.5 A10,10 0 0 1 63,49" />
-    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="4.2"
-        android:strokeLineCap="round" android:pathData="M62.5,58.5 A10,10 0 0 1 45,59" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M63,44 l3.2,6 l-6.6,-0.4 z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M45,64 l-3.2,-6 l6.6,0.4 z" />
+    <!-- l -->
+    <path android:fillColor="#FF000000" android:pathData="M32,36 h6 v36 h-6 z" />
+    <!-- i stem -->
+    <path android:fillColor="#FF000000" android:pathData="M46,48 h6 v24 h-6 z" />
+    <!-- i dot -->
+    <path android:fillColor="#FF000000" android:pathData="M46,36 h6 v6 h-6 z" />
+    <!-- t stem -->
+    <path android:fillColor="#FF000000" android:pathData="M62,36 h6 v36 h-6 z" />
+    <!-- t crossbar -->
+    <path android:fillColor="#FF000000" android:pathData="M54,48 h22 v6 h-22 z" />
 </vector>
